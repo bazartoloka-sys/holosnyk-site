@@ -4,8 +4,14 @@
   "main": "worker.js",
   "assets": {
     "directory": "./",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
+    // Головну віддає Worker: вставляє останні публікації каналу (channel_news.js).
+    "run_worker_first": ["/"]
   },
+  // Службовий виклик Worker веб-версії для стрічки каналу.
+  "services": [
+    { "binding": "WEB", "service": "holosnyk-web" }
+  ],
   "r2_buckets": [
     { "binding": "DOWNLOADS", "bucket_name": "holosnyk-downloads" }
   ]

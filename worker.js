@@ -1,9 +1,15 @@
+import { fillNews, loadNews } from "./channel_news.js";
+
 const APK_PATH = "/download/holosnyk-android.apk";
 const APK_KEY = "holosnyk-android.apk";
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    if (url.pathname === "/" && request.method === "GET") {
+      return handleHome(request, env, ctx);
+    }
 
     if (url.pathname === "/api/contact" && request.method === "POST") {
       return handleContact(request, env);
@@ -16,6 +22,31 @@ export default {
     return env.ASSETS.fetch(request);
   },
 };
+
+/**
+ * Головна: статична сторінка з готовим блоком останніх публікацій каналу. Умовні запити (ETag) знімаємо,
+ * бо відповідь міняється разом із каналом; якщо канал недоступний, віддаємо сторінку як є.
+ */
+async function handleHome(request, env, ctx) {
+  const headers = new Headers(request.headers);
+  headers.delete("if-none-match");
+  headers.delete("if-modified-since");
+  const res = await env.ASSETS.fetch(new Request(request, { headers }));
+  if (res.status !== 200 || !/text\/html/i.test(res.headers.get("content-type") || "")) return res;
+  const items = await loadNews({
+    // Службовий зв'язок із Worker веб-версії, а не запит через інтернет: однакова зона не заважає.
+    fetchImpl: env.WEB ? (u, i) => env.WEB.fetch(u, i) : fetch,
+    cache: typeof caches === "undefined" ? null : caches.default,
+    waitUntil: (p) => ctx && ctx.waitUntil(p),
+  });
+  if (items === null) return res;
+  const page = await res.text();
+  const out = new Headers(res.headers);
+  out.delete("etag");
+  out.delete("content-length");
+  out.set("cache-control", "public, max-age=60");
+  return new Response(fillNews(page, items), { status: 200, headers: out });
+}
 
 function plainText(message, status) {
   return new Response(message, {
