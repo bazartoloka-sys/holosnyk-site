@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Схема звороту ID-картки: РНОКПП і три нижні рядки коду">
+<rect x="4" y="4" width="712" height="482" rx="28" fill="#e9eef3" stroke="#7d8b99" stroke-width="3"/>
+<text x="40" y="48" font-size="22" font-weight="700" fill="#4a5866">ЗВОРОТНИЙ БІК · СХЕМА</text>
+<rect x="40" y="82" width="210" height="12" rx="6" fill="#b9c4cf"/><rect x="40" y="108" width="150" height="12" rx="6" fill="#b9c4cf"/><rect x="40" y="144" width="260" height="12" rx="6" fill="#b9c4cf"/>
+<rect x="40" y="186" width="380" height="92" rx="14" fill="#fff" stroke="#ffb000" stroke-width="6"/>
+<text x="62" y="219" font-size="21" fill="#4a5866">РНОКПП (податковий номер)</text>
+<text x="62" y="259" font-family="'Courier New',Courier,monospace" font-size="32" font-weight="700" fill="#111">0000000000</text>
+<circle cx="420" cy="186" r="19" fill="#ffb000"/><text x="420" y="194" text-anchor="middle" font-size="23" font-weight="700" fill="#111">1</text>
+<rect x="40" y="302" width="230" height="12" rx="6" fill="#b9c4cf"/>
+<rect x="500" y="80" width="170" height="210" rx="14" fill="#d3dbe3"/>
+<text x="585" y="193" text-anchor="middle" font-size="22" fill="#5d6b79">фото</text>
+<rect x="28" y="352" width="664" height="118" rx="14" fill="#fff" stroke="#ffb000" stroke-width="6"/>
+<text x="48" y="392" font-family="'Courier New',Courier,monospace" font-size="27" font-weight="700" textLength="624" lengthAdjust="spacingAndGlyphs" fill="#111">IDUKR000000000&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text><text x="48" y="426" font-family="'Courier New',Courier,monospace" font-size="27" font-weight="700" textLength="624" lengthAdjust="spacingAndGlyphs" fill="#111">0000000M0000000UKR&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text><text x="48" y="460" font-family="'Courier New',Courier,monospace" font-size="27" font-weight="700" textLength="624" lengthAdjust="spacingAndGlyphs" fill="#111">ZRAZOK&lt;&lt;IMIA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</text>
+<circle cx="668" cy="352" r="19" fill="#ffb000"/><text x="668" y="360" text-anchor="middle" font-size="23" font-weight="700" fill="#111">2</text>
+<text x="360" y="336" text-anchor="middle" font-size="20" font-weight="700" fill="#4a5866">машинозчитуваний код — три рядки</text>
+<text transform="translate(360 150) rotate(-14)" text-anchor="middle" font-size="64" font-weight="700" fill="#c0392b" fill-opacity="0.28">ЗРАЗОК</text>
+</svg>

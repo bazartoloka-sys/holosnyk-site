@@ -25,6 +25,7 @@
 
 ## Гіди
 - [Як зареєструватися](https://golosnik.com.ua/guide-register)
+- [Публічні канали у вебі: читання без акаунта](https://golosnik.com.ua/guide-public-channels)
 - [Як підтвердити акаунт: документ, номер телефону, веб-версія](https://golosnik.com.ua/guide-verification)
 - [Як відновити акаунт](https://golosnik.com.ua/guide-recovery)
 - [Як додати контакт і зателефонувати](https://golosnik.com.ua/guide-contacts)
