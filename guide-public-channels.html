@@ -252,7 +252,7 @@
         <li><strong>Веб-вітрина без соціального тиску.</strong> Читачеві не показують перегляди, реакції та коментарі.</li>
         <li><strong>Назовні виходить мінімум.</strong> Учасники, автори й обговорення залишаються в застосунку.</li>
         <li><strong>Читач не передається далі.</strong> Служба спільнот не отримує від веб-версії cookie чи IP-адресу відвідувача.</li>
-        <li><strong>Відомий оператор в Україні:</strong> ФОП Торкотюк Оксана Петрівна, до якого можна звернутися.</li>
+        <li><strong>Відомий розробник:</strong> <a href="https://magistral-it.com/" rel="noopener">Magistral IT</a>, а звернутися можна через <a href="#contact">форму на цій сторінці</a>.</li>
       </ul>
     </div>
 
@@ -271,11 +271,36 @@
       <h2>Законність і безпека</h2>
       <ul>
         <li>Власник відповідає за те, що публікує, зокрема за право поширювати тексти, фото та чужі персональні дані. Діють <a href="community-rules.html">правила спільнот</a> і законодавство України.</li>
-        <li>Порушення чи прохання прибрати матеріал про вас надсилайте на <a href="mailto:golosnik.ip@gmail.com">golosnik.ip@gmail.com</a>.</li>
+        <li>Порушення чи прохання прибрати матеріал про вас надсилайте через <a href="#contact">форму на цій сторінці</a>.</li>
         <li>Як обробляються дані — на сторінці <a href="privacy.html">Конфіденційність</a>.</li>
       </ul>
       <p><a href="https://messenger.golosnik.com.ua/spilnoty">Відкрити канали у вебі →</a></p>
     </div>
+
+    <div class="page-card" id="contact">
+      <h2>Написати нам</h2>
+      <p>Залиште ім’я, контакт для відповіді та суть звернення.</p>
+
+      <form id="contactForm" class="contact-form">
+        <label>
+          Ім'я
+          <input type="text" name="name" required maxlength="200">
+        </label>
+        <label>
+          Контакт (email або Telegram)
+          <input type="text" name="contact" required maxlength="200">
+        </label>
+        <label>
+          Повідомлення
+          <textarea name="message" required maxlength="4000" rows="4"></textarea>
+        </label>
+        <input type="text" name="website" class="contact-form__hp" tabindex="-1" autocomplete="off">
+        <button type="submit" class="btn btn-cyan">Надіслати</button>
+        <p class="contact-form__status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <script src="js/contact.js" defer></script>
 
     <div class="page-card">
       <h2>Часті запитання</h2>
