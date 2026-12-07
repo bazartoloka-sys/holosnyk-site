@@ -24,6 +24,7 @@
 - [Рекламодавцям](https://golosnik.com.ua/advertisers): оренда місця в стрічці новин
 
 ## Гіди
+- [Месенджер без номера телефону](https://golosnik.com.ua/mesendzher-bez-nomera)
 - [Як зареєструватися](https://golosnik.com.ua/guide-register)
 - [Публічні канали у вебі: читання без акаунта](https://golosnik.com.ua/guide-public-channels)
 - [Як підтвердити акаунт: документ, номер телефону, веб-версія](https://golosnik.com.ua/guide-verification)
