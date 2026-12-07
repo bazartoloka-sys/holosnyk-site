@@ -60,7 +60,8 @@
   margin-bottom: 2rem;
 }
 
-.hero__lead p + p { margin-top: 0.8rem; }
+.hero__lead ul { padding-left: 1.2rem; list-style: disc; }
+.hero__lead li + li { margin-top: 0.35rem; }
 
 .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: center; }
 
