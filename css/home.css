@@ -411,6 +411,7 @@ a.btn-install { display: inline-block; text-decoration: none; }
   .home { padding-top: 2rem; }
   .hero { grid-template-columns: 1fr; gap: 3rem; padding-bottom: 4rem; }
   .calendar { max-width: 290px; }
+  .hero__text { order: -1; }
   .hero__text h1 { max-width: none; }
   .features, .steps, .install { grid-template-columns: 1fr; gap: 2rem; }
   .what-grid { grid-template-columns: 1fr; gap: 2.2rem; }
