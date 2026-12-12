@@ -58,7 +58,7 @@
    "url": "https://golosnik.com.ua/privacy",
    "description": "Політика конфіденційності Голосника: які дані ми збираємо і навіщо, скільки їх зберігаємо, кому передаємо, як видалити акаунт.",
    "inLanguage": "uk",
-   "dateModified": "2026-11-28",
+   "dateModified": "2026-12-12",
    "isPartOf": {
     "@id": "https://golosnik.com.ua/#site"
    }
@@ -236,7 +236,28 @@
         <li><strong>Звірка документа:</strong> до вашого звернення про видалення (див. розділ «Звірка документа»).</li>
         <li><strong>Дані гаманця й платежів:</strong> стільки, скільки цього вимагає законодавство про бухгалтерський і фінансовий облік.</li>
         <li><strong>Сигнал «Рятуйте»:</strong> активний сигнал закривається автоматично через 24 години.</li>
+        <li><strong>Конектор для Claude:</strong> ключі — до 90 днів, запис підключення — поки існує канал (див. розділ <a href="#claude-connector">«Конектор для Claude»</a>).</li>
       </ul>
+    </div>
+
+    <div class="page-card" id="claude-connector">
+      <h2>Конектор для Claude («ШІ-журналіст»)</h2>
+      <p>Власник каналу чи спільноти може підключити до нього власного Claude (сервіс компанії Anthropic), щоб Claude публікував дописи після схвалення власника. Порядок описано на сторінці <a href="/claude-connector">Holosnyk connector for Claude</a>. Це добровільно: без підключення нічого з наведеного нижче не збирається.</p>
+      <ul>
+        <li><strong>Що ми отримуємо:</strong> лише те, що надсилають інструменти конектора: поля допису (заголовок, текст, підпис, посилання, колір заголовка, необов’язковий ключ від повторів) і запити на перегляд вашого каналу та його останніх дописів. Вашої розмови з Claude, імені й пошти вашого акаунта Claude ми не отримуємо.</li>
+        <li><strong>Що зберігаємо:</strong> запис підключення — ідентифікатор клієнта Claude, його адресу повернення й назву, ваш канал, службовий ідентифікатор вашого акаунта в сервісі спільнот, бота «ШІ-журналіст» каналу, час підключення й відключення; ключі доступу й оновлення та одноразові коди — лише як хеші SHA-256; самі дописи — як будь-які інші дописи каналу, з позначкою «ШІ-ЖУРНАЛІСТ».</li>
+        <li><strong>Навіщо:</strong> щоб публікувати у ваш канал лише від вашого імені й лише з вашого дозволу, показувати читачам, що допис створено через ШІ, і щоб доступ можна було вимкнути.</li>
+        <li><strong>Чого конектор не бачить:</strong> особисті повідомлення, закриті групи, чати спільнот і список учасників. Писати він може лише в той канал, який ви обрали при підключенні.</li>
+        <li><strong>Скільки зберігаємо:</strong> ключ доступу діє 1 годину, ключ оновлення — 90 днів і замінюється при кожному використанні; прострочені ключі й коди видаляються автоматично через добу, незавершені реєстрації клієнта — через 2 дні. Запис підключення зберігається, поки існує канал; після відключення він лишається позначеним як відкликаний. Дописи — як інші дописи каналу (див. «Скільки ми зберігаємо»).</li>
+        <li><strong>Як вимкнути:</strong> у застосунку чи веб-версії: канал → «КЕРУВАННЯ» → «ШІ-ЖУРНАЛІСТ» → «ВІДКЛЮЧИТИ». Доступ припиняється одразу, уже опубліковані дописи лишаються; видалити їх можна вручну. Видалити запис підключення назавжди — листом на <a href="mailto:golosnik.ip@gmail.com">golosnik.ip@gmail.com</a>, протягом 30 днів.</li>
+        <li><strong>Хто ще обробляє:</strong> сервіс спільнот працює на сервері Hetzner, трафік проходить через Cloudflare. Розмову з Claude і ключі підключення на своєму боці обробляє Anthropic за власною політикою конфіденційності; ми Anthropic ваші дані з Голосника не передаємо, крім відповідей інструментів, які запитав ваш Claude (назва каналу, останні дописи, результат публікації).</li>
+        <li><strong>Ми не продаємо</strong> ці дані, не використовуємо їх для реклами й не навчаємо на них моделі ШІ. Журнали сервера фіксують лише назву інструмента й помилку, без змісту дописів.</li>
+      </ul>
+      <div lang="en">
+        <p><strong>In English — Connector for Claude.</strong> The channel owner may connect their own Claude (by Anthropic) to publish posts after the owner approves them. We receive only what the connector tools send: post fields (headline, text, caption, link, headline colour, optional de-duplication key) and requests to read the channel and its recent posts. We do not receive your conversation with Claude or your Claude account name or email.</p>
+        <p>We store the connection record (Claude client ID, redirect address and name, your channel, an internal account identifier, the channel’s AI-journalist bot, connection and revocation time), access and refresh tokens and one-time codes as SHA-256 hashes only, and the posts themselves, labelled AI JOURNALIST, like any other channel post. Access tokens last 1 hour; refresh tokens 90 days and rotate on every use; expired tokens and codes are deleted automatically after one day, unused client registrations after 2 days. The connection record is kept while the channel exists and marked as revoked after you disconnect.</p>
+        <p>The connector cannot read private messages, closed groups, community chats or the member list, and can write only to the channel chosen at connection. Disconnect at any time in the app or web version: channel → КЕРУВАННЯ (Manage) → ШІ-ЖУРНАЛІСТ (AI Journalist) → ВІДКЛЮЧИТИ (Disconnect); access stops immediately, published posts stay. To have the connection record deleted, email <a href="mailto:golosnik.ip@gmail.com">golosnik.ip@gmail.com</a> (done within 30 days). Data is hosted on Hetzner and passes through Cloudflare; Anthropic processes your conversation and connection tokens under its own privacy policy. We share nothing with Anthropic beyond the tool responses your Claude requests. We do not sell this data, use it for advertising or train AI models on it. Server logs record only the tool name and errors, not post content.</p>
+      </div>
     </div>
 
     <div class="page-card">
@@ -248,7 +269,7 @@
         <li><strong>Hetzner</strong> — сервер службового ретранслятора дзвінків (коли пряме з’єднання неможливе, зашифрований трафік проходить через нього, змісту він не бачить) і сервіс спільнот: дописи, чати спільнот, вкладення, записи звірки документа;</li>
         <li><strong>Cloudflare</strong> — робота сайту й веб-версії, зберігання медіафайлів і відео;</li>
         <li><strong>Telegram</strong> — лише якщо ви обрали підтвердження номера через бота;</li>
-        <li><strong>Anthropic (Claude API)</strong> — генерація тексту для ШІ-поштівок за вашими побажаннями;</li>
+        <li><strong>Anthropic (Claude API)</strong> — генерація тексту для ШІ-поштівок за вашими побажаннями; якщо ви самі підключили Claude до свого каналу — див. розділ <a href="#claude-connector">«Конектор для Claude»</a>;</li>
         <li><strong>Google (Gemini Imagen) та Replicate</strong> — генерація фонових зображень для поштівок; у запиті немає тексту й особистих даних.</li>
       </ul>
       <p>
@@ -336,7 +357,7 @@
       </p>
     </div>
 
-    <p class="page-meta">Редакція від 28 листопада 2026</p>
+    <p class="page-meta">Редакція від 12 грудня 2026</p>
   </main>
   <footer class="site-footer">
     <p class="site-footer__eco">Екосистема Толока: <a href="/">P2P-месенджер Голосник</a> · <a href="https://bazar.in.ua/" rel="noopener">маркетплейс Базар Толока</a> · розробник <a href="https://magistral-it.com/" rel="noopener">IT-агенція Magistral IT</a></p>

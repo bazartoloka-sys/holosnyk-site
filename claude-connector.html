@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Holosnyk connector for Claude — AI Journalist: setup, tools, privacy</title>
+  <meta name="description" content="The Holosnyk connector lets Claude draft posts with you and publish them to your Holosnyk channel after you approve. Setup, authorization, tools, examples, data and support.">
+  <link rel="canonical" href="https://golosnik.com.ua/claude-connector">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="theme-color" content="#08182f">
+  <meta property="og:site_name" content="Голосник">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="uk_UA">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Holosnyk connector for Claude — AI Journalist">
+  <meta property="og:description" content="Draft posts with Claude and publish them to your Holosnyk channel after you approve.">
+  <meta property="og:url" content="https://golosnik.com.ua/claude-connector">
+  <meta property="og:image" content="https://golosnik.com.ua/img/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Голосник — месенджер для українських громад">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Holosnyk connector for Claude — AI Journalist">
+  <meta name="twitter:description" content="Draft posts with Claude and publish them to your Holosnyk channel after you approve.">
+  <meta name="twitter:image" content="https://golosnik.com.ua/img/og-cover.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .conn-code { font-family: "Courier New", Courier, monospace; background: rgba(255,255,255,.08); padding: .1em .4em; border-radius: 6px; word-break: break-all; }
+    .conn-tools .conn-code, .conn-ex .conn-code { white-space: nowrap; word-break: normal; }
+    .conn-tools { width: 100%; border-collapse: collapse; margin: .8rem 0; font-size: .95rem; }
+    .conn-tools th, .conn-tools td { text-align: left; padding: .55rem .5rem; border-bottom: 1px solid rgba(255,255,255,.12); vertical-align: top; }
+    .conn-ex { margin: .9rem 0 1.2rem; }
+    .conn-ex p { margin: .3rem 0; }
+  </style>
+  <script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Головна", "item": "https://golosnik.com.ua/" },
+    { "@type": "ListItem", "position": 2, "name": "Holosnyk connector for Claude", "item": "https://golosnik.com.ua/claude-connector" }
+   ]
+  },
+  {
+   "@type": "TechArticle",
+   "headline": "Holosnyk connector for Claude — AI Journalist",
+   "url": "https://golosnik.com.ua/claude-connector",
+   "inLanguage": "en",
+   "dateModified": "2026-12-12",
+   "about": { "@id": "https://golosnik.com.ua/#app" },
+   "publisher": { "@id": "https://golosnik.com.ua/#org" },
+   "isPartOf": { "@id": "https://golosnik.com.ua/#site" }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://golosnik.com.ua/#org",
+   "name": "Голосник",
+   "url": "https://golosnik.com.ua/",
+   "logo": "https://golosnik.com.ua/img/apple-touch-icon.png",
+   "parentOrganization": { "@id": "https://magistral-it.com/#org" }
+  },
+  {
+   "@type": "Organization",
+   "@id": "https://magistral-it.com/#org",
+   "name": "Magistral IT",
+   "url": "https://magistral-it.com/"
+  }
+ ]
+}
+  </script>
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="scene"></div>
+    <div class="scrim"></div>
+  </div>
+
+  <header class="site-header">
+    <a href="/" class="logo">
+      <img src="img/logo-bird.webp" alt="Голосник" class="logo__icon" width="40" height="32">
+      <span class="logo__text">Голосник</span>
+    </a>
+    <nav class="nav">
+      <a href="/features">Функції</a>
+      <a href="/community">Спільноти</a>
+      <a href="/security">Безпека</a>
+      <a href="/terms">Умови та правила</a>
+      <a href="/community-rules">Правила створення спільнот</a>
+      <a href="/help">Підтримка</a>
+      <a href="/privacy">Конфіденційність</a>
+      <a href="/blog">Блог та навчання</a>
+    </nav>
+  </header>
+
+  <a href="/" class="back-link">← На головну</a>
+
+  <main class="page">
+    <p class="page-eyebrow">Documentation · Connector for Claude</p>
+    <h1>Holosnyk connector for Claude (AI Journalist)</h1>
+    <p class="lead">
+      Holosnyk (Голосник) is a Ukrainian messenger with public channels and communities.
+      This connector lets the owner of a Holosnyk channel work with Claude like with an editor:
+      you ask Claude to write a post, read and adjust the draft in your chat, say “publish” —
+      and the post appears in your channel marked <strong>AI JOURNALIST</strong>.
+    </p>
+
+    <div class="note-card" lang="uk">
+      <strong>Українською.</strong>
+      Конектор «ШІ-журналіст» підключає вашого Claude до вашого каналу в Голоснику. Ви просите
+      Claude написати допис, читаєте чернетку в чаті з Claude, кажете «публікуй» — і допис
+      з’являється в каналі з позначкою «ШІ-ЖУРНАЛІСТ». Підключає лише власник каналу, кодом у
+      застосунку; вимкнути можна будь-коли в «КЕРУВАННЯ → ШІ-ЖУРНАЛІСТ». Що відбувається з даними —
+      у <a href="/privacy#claude-connector">політиці конфіденційності</a>.
+    </div>
+
+    <div class="page-card">
+      <h2>Features</h2>
+      <ul>
+        <li><strong>Publish posts</strong> to your own channel: headline, text (up to 8,000 characters), short caption, optional https link and headline colour.</li>
+        <li><strong>Edit or delete</strong> posts that were published through this connection.</li>
+        <li><strong>See recent posts</strong> of the channel, so Claude does not repeat what is already there.</li>
+        <li><strong>Check which channel</strong> the connection publishes to, before anything is posted.</li>
+        <li><strong>Visible authorship.</strong> Every post made through the connector is labelled AI JOURNALIST in the app and on the web, so readers can tell it from posts written by people.</li>
+        <li><strong>You stay in control.</strong> Claude is instructed to publish only after you approve the final text; you can disconnect at any moment from the app.</li>
+      </ul>
+      <p>The connector cannot read private chats, closed groups, community chats or the member list, and it cannot act in channels you do not own.</p>
+    </div>
+
+    <div class="page-card">
+      <h2>Requirements</h2>
+      <ul>
+        <li>A Holosnyk account (free; the app for Android is on <a href="/">golosnik.com.ua</a>, the web version is at <a href="https://messenger.golosnik.com.ua/">messenger.golosnik.com.ua</a>).</li>
+        <li>A channel or community where you are the <strong>owner</strong>. Editors and members cannot connect Claude.</li>
+        <li>A Claude plan that supports connectors.</li>
+      </ul>
+    </div>
+
+    <div class="page-card" id="setup">
+      <h2>Setup</h2>
+      <ol>
+        <li>In Claude, open <strong>Settings → Connectors</strong>. Find <strong>Holosnyk</strong> in the directory and click <strong>Connect</strong>. <br>
+          If you add it as a custom connector instead, use the server URL
+          <span class="conn-code">https://communities.golosnik.com.ua/mcp</span>
+          (the same address is shown in the app under <strong>КЕРУВАННЯ → ШІ-ЖУРНАЛІСТ</strong>, with a copy button).</li>
+        <li>Claude opens the Holosnyk authorization page. It shows a one-time code of three letters and three digits, for example <span class="conn-code">EJC-273</span>. The code is valid for 10 minutes and works once.</li>
+        <li>On your phone, open your channel in Holosnyk → <strong>КЕРУВАННЯ</strong> (Manage) → <strong>ШІ-ЖУРНАЛІСТ</strong> (AI JOURNALIST), enter the code, tap <strong>ПЕРЕВІРИТИ КОД</strong> (Check the code), make sure the channel name is right and tap <strong>ДОЗВОЛИТИ</strong> (Allow). The same can be done in the web version.</li>
+        <li>The authorization page in Claude finishes by itself. The connector is ready: ask Claude to write something for your channel.</li>
+      </ol>
+      <p>Only allow access if you started the connection yourself. If someone else sent you a code, tap <strong>НІ</strong> (No).</p>
+    </div>
+
+    <div class="page-card" id="authentication">
+      <h2>Authentication</h2>
+      <ul>
+        <li>OAuth 2.0 authorization code flow with PKCE (S256) and dynamic client registration (RFC 7591). Claude registers as a public client; no client secret, password or email is involved.</li>
+        <li>Instead of a login form, the account owner confirms access inside the Holosnyk app by entering the code shown on the authorization page. Holosnyk accounts are tied to the device key, so there is no password to type in a browser.</li>
+        <li>Access tokens live 1 hour; refresh tokens live 90 days and are rotated on every use. Tokens and codes are stored on our side only as SHA-256 hashes.</li>
+        <li>One connection = one channel. To use Claude with another channel, connect again and pick that channel.</li>
+        <li>Disconnecting in the app (<strong>КЕРУВАННЯ → ШІ-ЖУРНАЛІСТ → ВІДКЛЮЧИТИ</strong>) revokes the access immediately; posts that were already published stay.</li>
+      </ul>
+    </div>
+
+    <div class="page-card" id="tools">
+      <h2>Tools</h2>
+      <table class="conn-tools">
+        <thead><tr><th>Tool</th><th>What it does</th><th>Type</th></tr></thead>
+        <tbody>
+          <tr><td><span class="conn-code">get_channel</span></td><td>Title, address and hourly post limit of the connected channel.</td><td>read-only</td></tr>
+          <tr><td><span class="conn-code">list_posts</span></td><td>Recent posts of the channel (newest first, up to 20).</td><td>read-only</td></tr>
+          <tr><td><span class="conn-code">publish_post</span></td><td>Publishes a new post. An optional <span class="conn-code">external_id</span> prevents duplicates if the call is repeated.</td><td>write</td></tr>
+          <tr><td><span class="conn-code">update_post</span></td><td>Edits a post published through this connection.</td><td>write</td></tr>
+          <tr><td><span class="conn-code">delete_post</span></td><td>Deletes a post published through this connection. Cannot be undone.</td><td>write, destructive</td></tr>
+        </tbody>
+      </table>
+      <p>Limits: the channel’s own hourly post limit applies, plus up to 120 requests per minute per connection. Posts are checked by the same rules as any other channel post.</p>
+    </div>
+
+    <div class="page-card" id="examples">
+      <h2>Usage examples</h2>
+
+      <div class="conn-ex">
+        <p><strong>1. Write and publish a post</strong></p>
+        <p><em>You:</em> “Write a short post for my channel about tonight’s planned power outages in our district: when, what to prepare. Show me first.”</p>
+        <p><em>Claude</em> calls <span class="conn-code">get_channel</span> to name the channel, drafts the text in the chat and waits. After you reply “OK, publish”, it calls <span class="conn-code">publish_post</span> and returns the post number. The post appears in the channel marked AI JOURNALIST.</p>
+      </div>
+
+      <div class="conn-ex">
+        <p><strong>2. Avoid repeating yourself</strong></p>
+        <p><em>You:</em> “What did we post this week? Suggest three topics we have not covered yet.”</p>
+        <p><em>Claude</em> calls <span class="conn-code">list_posts</span>, summarises the recent headlines and proposes new topics. Nothing is published.</p>
+      </div>
+
+      <div class="conn-ex">
+        <p><strong>3. Fix a published post</strong></p>
+        <p><em>You:</em> “In the post about the volunteer meeting, the time is wrong: it is 18:00, not 17:00. Fix it.”</p>
+        <p><em>Claude</em> finds the post with <span class="conn-code">list_posts</span>, shows you the corrected text, and after your confirmation calls <span class="conn-code">update_post</span>.</p>
+      </div>
+
+      <div class="conn-ex">
+        <p><strong>4. Remove a post</strong></p>
+        <p><em>You:</em> “Delete yesterday’s announcement about the fair, it was cancelled.”</p>
+        <p><em>Claude</em> names the post it is going to delete, asks you to confirm, and then calls <span class="conn-code">delete_post</span>.</p>
+      </div>
+
+      <p>Channels on Holosnyk are Ukrainian-language, so Claude writes posts in Ukrainian unless you ask otherwise. You can talk to Claude in any language.</p>
+    </div>
+
+    <div class="page-card" id="privacy">
+      <h2>Data and privacy</h2>
+      <ul>
+        <li>We receive only what the tools send: the post fields Claude publishes or edits, and the requests to read your channel. We do not receive your conversation with Claude, your Claude account name or email.</li>
+        <li>Stored: the connection record (Claude’s client ID and redirect address, your channel, the time of connection), hashed tokens, and the posts themselves, like any other post of your channel.</li>
+        <li>Public channel posts are visible to anyone, including on the web without login. Content is not sold and not used for advertising or model training.</li>
+        <li>Full details, retention periods and your rights: <a href="/privacy#claude-connector">Privacy policy → Connector for Claude</a>.</li>
+      </ul>
+    </div>
+
+    <div class="page-card" id="support">
+      <h2>Support</h2>
+      <ul>
+        <li>Contact form: <a href="/help">golosnik.com.ua/help</a> (answers go to our support team).</li>
+        <li>Email: <a href="mailto:golosnik.ip@gmail.com">golosnik.ip@gmail.com</a>. Please mention “Claude connector” and your channel address.</li>
+        <li>Security issues: the same email, subject “Security”.</li>
+        <li>Developer: <a href="https://magistral-it.com/" rel="noopener">Magistral IT</a>, Ukraine.</li>
+      </ul>
+    </div>
+
+    <div class="page-card">
+      <h2>Troubleshooting</h2>
+      <ul>
+        <li><strong>“No such code, or it has expired.”</strong> The code is valid for 10 minutes and works once. Start the connection in Claude again to get a new one.</li>
+        <li><strong>Claude says it has no access.</strong> The connection may have been disconnected in the app, or the channel was deleted. Connect again.</li>
+        <li><strong>Too many posts.</strong> The channel’s hourly limit was reached; try later.</li>
+      </ul>
+    </div>
+
+    <p class="page-meta">Last updated 12 December 2026</p>
+  </main>
+  <footer class="site-footer">
+    <p class="site-footer__eco">Екосистема Толока: <a href="/">P2P-месенджер Голосник</a> · <a href="https://bazar.in.ua/" rel="noopener">маркетплейс Базар Толока</a> · розробник <a href="https://magistral-it.com/" rel="noopener">IT-агенція Magistral IT</a></p>
+    <span>© 2026 Голосник</span>
+    <nav aria-label="Правова інформація">
+      <a href="terms">Умови та правила</a>
+      <a href="offer">Оферта</a>
+      <a href="privacy">Конфіденційність</a>
+      <a href="community-rules">Правила спільнот</a>
+      <a href="help">Підтримка</a>
+    </nav>
+  </footer>
+</body>
+</html>

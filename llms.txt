@@ -22,6 +22,7 @@
 - [Підтримка проєкту](https://golosnik.com.ua/support-project): рівні підписки
 - [Офіційні канали](https://golosnik.com.ua/community): Telegram, TikTok, Instagram, Facebook, YouTube
 - [Рекламодавцям](https://golosnik.com.ua/advertisers): оренда місця в стрічці новин
+- [Holosnyk connector for Claude](https://golosnik.com.ua/claude-connector): конектор «ШІ-журналіст» — Claude пише й публікує дописи у ваш канал після вашого схвалення (англійською, з коротким українським блоком)
 
 ## Гіди
 - [Месенджер без номера телефону](https://golosnik.com.ua/mesendzher-bez-nomera)
